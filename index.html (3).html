@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>For Momo ❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Cinzel+Decorative:wght@400&family=Lato:wght@300;400&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --red:#c0392b;
+  --red-light:#e74c3c;
+  --rose:#f1948a;
+  --rose-gold:#c9a27a;
+  --rose-light:#fadadd;
+  --cream:#fff5f5;
+  --deep:#080000;
+}
+html,body{min-height:100%;background:#080000;font-family:'Lato',sans-serif;color:#fff5f5;overflow-x:hidden}
+
+/* STARS */
+#stars{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.star{position:absolute;border-radius:50%;background:white;animation:twinkle var(--dur,3s) ease-in-out infinite alternate;opacity:0}
+@keyframes twinkle{from{opacity:0}to{opacity:var(--max-op,0.8)}}
+
+/* FLOATING HEARTS */
+.fheart{position:fixed;top:-30px;pointer-events:none;z-index:0;animation:floatHeart linear infinite;opacity:0}
+@keyframes floatHeart{0%{transform:translateY(0) rotate(-10deg);opacity:.6}50%{opacity:.8}100%{transform:translateY(110vh) rotate(10deg) translateX(20px);opacity:0}}
+
+/* PAGE */
+.page{position:relative;z-index:1;max-width:720px;margin:0 auto;padding:3rem 1.4rem 5rem}
+
+/* HERO */
+.hero-block{text-align:center;padding:4rem 1rem 3rem}
+.hero-icon{font-size:3.5rem;display:block;animation:float 4s ease-in-out infinite;margin-bottom:.5rem}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.hero-name{font-family:'Cinzel Decorative',cursive;font-size:clamp(2.2rem,10vw,5rem);background:linear-gradient(135deg,#c0392b,#e74c3c,#f1948a,#c9a27a,#f1948a,#c0392b);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;letter-spacing:.08em;line-height:1.1;margin-bottom:.4rem;filter:drop-shadow(0 0 20px rgba(192,57,43,.6))}
+.hero-sub{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(1rem,3vw,1.35rem);color:#f1948a;opacity:.9}
+
+/* DIVIDER */
+.divider{text-align:center;color:#c0392b;opacity:.35;letter-spacing:1rem;font-size:.8rem;margin:1.5rem 0}
+
+/* SECTION */
+.sec-label{font-family:'Cinzel Decorative',cursive;font-size:.65rem;letter-spacing:.2em;color:#c0392b;opacity:.8;text-align:center;margin-bottom:.5rem;text-transform:uppercase}
+.sec-title{font-family:'Cinzel Decorative',cursive;font-size:clamp(1rem,3.5vw,1.8rem);background:linear-gradient(135deg,#e74c3c,#f1948a,#c9a27a);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;text-align:center;margin-bottom:.5rem}
+.sec-sep{display:flex;align-items:center;justify-content:center;gap:.8rem;margin:0 auto 2rem;opacity:.3;color:#c0392b;font-size:.7rem;letter-spacing:.4rem}
+.sec-sep::before,.sec-sep::after{content:'';flex:1;max-width:70px;height:1px;background:linear-gradient(90deg,transparent,#c0392b)}
+
+/* LETTER */
+.letter-card{background:linear-gradient(160deg,rgba(192,57,43,.07),rgba(241,148,138,.04));border:1px solid rgba(192,57,43,.25);border-radius:20px;padding:2.5rem 2rem;position:relative;overflow:hidden;margin-bottom:1rem}
+.letter-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,#c0392b,#f1948a,#c9a27a,#f1948a,#c0392b,transparent)}
+.letter-card::after{content:'"';position:absolute;top:.5rem;left:1.5rem;font-family:'Cormorant Garamond',serif;font-size:7rem;color:#c0392b;opacity:.07;line-height:1;pointer-events:none}
+.letter-text{font-family:'Cormorant Garamond',serif;font-size:clamp(1.05rem,2.8vw,1.3rem);line-height:1.95;color:#fff5f5;font-weight:300}
+.letter-text p{margin-bottom:1.3rem}
+.letter-text p:last-child{margin-bottom:0}
+.letter-text em{color:#f1948a;font-style:italic}
+.letter-text strong{color:#c9a27a;font-weight:400}
+.letter-sig{margin-top:2rem;text-align:right;font-family:'Cinzel Decorative',cursive;font-size:.82rem;color:#c0392b;letter-spacing:.1em}
+
+/* PROMISE BOX */
+.promise-wrap{display:grid;gap:1.2rem;margin-top:.5rem}
+.promise-card{background:linear-gradient(135deg,rgba(192,57,43,.07),rgba(201,162,122,.05));border:1px solid rgba(192,57,43,.2);border-radius:16px;padding:1.5rem 1.6rem;display:flex;gap:1.2rem;align-items:flex-start}
+.promise-icon{font-size:1.8rem;min-width:2.2rem;margin-top:.1rem}
+.promise-body{}
+.promise-title{font-family:'Cinzel Decorative',cursive;font-size:.72rem;letter-spacing:.15em;color:#c9a27a;margin-bottom:.4rem;text-transform:uppercase}
+.promise-text{font-family:'Cormorant Garamond',serif;font-size:clamp(1rem,2.5vw,1.18rem);color:#fff5f5;line-height:1.7;font-weight:300}
+.promise-text em{color:#f1948a;font-style:italic}
+
+/* SONGS */
+.song-card{background:linear-gradient(135deg,rgba(192,57,43,.06),rgba(201,162,122,.04));border:1px solid rgba(192,57,43,.2);border-radius:18px;padding:1.6rem;display:flex;align-items:center;gap:1.5rem;margin-bottom:1.2rem;transition:box-shadow .3s,transform .3s}
+.song-card:hover{box-shadow:0 6px 35px rgba(192,57,43,.2);transform:translateY(-3px)}
+.vinyl{width:72px;height:72px;min-width:72px;border-radius:50%;background:radial-gradient(circle at center,#1a0000 18%,#2a0500 20%,#1a0000 35%,#330800 37%,#1a0000 55%,#330800 57%,#1a0000 70%,#440a00 72%,#1a0000 85%,#c0392b 87%,#1a0000 90%);display:flex;align-items:center;justify-content:center;box-shadow:0 0 18px rgba(192,57,43,.4);animation:spin 7s linear infinite}
+@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+.vinyl-dot{width:16px;height:16px;border-radius:50%;background:linear-gradient(135deg,#c0392b,#f1948a)}
+.song-info{flex:1}
+.song-title{font-family:'Cinzel Decorative',cursive;font-size:clamp(.78rem,2.2vw,.95rem);color:#f1948a;margin-bottom:.25rem}
+.song-artist{font-family:'Cormorant Garamond',serif;font-size:.95rem;color:#c9a27a;opacity:.8;font-style:italic;margin-bottom:.6rem}
+.song-reason{font-family:'Cormorant Garamond',serif;font-size:clamp(.98rem,2.4vw,1.1rem);color:#fff5f5;line-height:1.65;font-weight:300}
+.song-reason em{color:#f1948a;font-style:italic}
+.song-link{display:inline-block;margin-top:.7rem;font-family:'Lato',sans-serif;font-size:.7rem;letter-spacing:.1em;color:#c0392b;border:1px solid rgba(192,57,43,.45);padding:.28rem .9rem;border-radius:50px;text-decoration:none;transition:background .2s,color .2s}
+.song-link:hover{background:#c0392b;color:#080000}
+
+/* HEART */
+.heart-section{display:flex;flex-direction:column;align-items:center;gap:1.8rem;padding:1rem 0}
+.heart-wrap{position:relative;width:260px;height:260px;display:flex;align-items:center;justify-content:center}
+.heart-svg{width:260px;height:260px}
+@keyframes heartPulse{
+  0%,100%{transform:scale(1);filter:drop-shadow(0 0 25px rgba(192,57,43,.7)) drop-shadow(0 0 50px rgba(192,57,43,.35))}
+  50%{transform:scale(1.07);filter:drop-shadow(0 0 45px rgba(231,76,60,1)) drop-shadow(0 0 80px rgba(192,57,43,.6)) drop-shadow(0 0 120px rgba(241,148,138,.3))}
+}
+.heart-svg{animation:heartPulse 1.8s ease-in-out infinite}
+.sparkle{position:absolute;animation:sparkleAnim var(--sd,2s) ease-in-out infinite var(--delay,0s);opacity:0;color:#f1948a}
+@keyframes sparkleAnim{0%,100%{opacity:0;transform:scale(0) rotate(0deg)}50%{opacity:1;transform:scale(1) rotate(180deg)}}
+.heart-caption{font-family:'Cinzel Decorative',cursive;font-size:.85rem;letter-spacing:.15em;color:#c0392b;text-align:center}
+.heart-note{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.1rem;color:#f1948a;text-align:center;max-width:360px;line-height:1.7}
+.heart-note em{color:#c9a27a}
+
+/* FINAL */
+.final{text-align:center;padding:3rem 1rem 2rem}
+.final-icon{font-size:3rem;display:block;margin-bottom:1rem;animation:heartbeat 1.4s ease-in-out infinite}
+@keyframes heartbeat{0%,100%{transform:scale(1)}14%{transform:scale(1.18)}28%{transform:scale(1)}42%{transform:scale(1.12)}56%{transform:scale(1)}}
+.final p{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(1.1rem,3vw,1.4rem);color:#fff5f5;line-height:1.9}
+.final em{color:#f1948a}
+.final strong{color:#c9a27a;font-style:italic;font-weight:300}
+.final-sig{margin-top:1.8rem;font-family:'Cinzel Decorative',cursive;font-size:.75rem;letter-spacing:.15em;color:#c0392b}
+
+/* FADE IN */
+.fade1{animation:fadeUp 1s ease both}
+.fade2{animation:fadeUp 1s ease .3s both}
+.fade3{animation:fadeUp 1s ease .6s both}
+.fade4{animation:fadeUp 1s ease .9s both}
+.fade5{animation:fadeUp 1s ease 1.2s both}
+.fade6{animation:fadeUp 1s ease 1.5s both}
+.fade7{animation:fadeUp 1s ease 1.8s both}
+.fade8{animation:fadeUp 1s ease 2.1s both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+</style>
+</head>
+<body>
+<div id="stars"></div>
+
+<div class="page">
+
+  <!-- HERO -->
+  <div class="hero-block fade1">
+    <span class="hero-icon">❤️</span>
+    <div class="hero-name">Momo</div>
+    <div class="hero-sub">Prince has something important to tell you…</div>
+  </div>
+
+  <div class="divider fade2">✦ ✦ ✦</div>
+
+  <!-- LETTER -->
+  <div class="fade3">
+    <div class="sec-label">Straight from my heart</div>
+    <div class="sec-title">What You Mean To Me</div>
+    <div class="sec-sep">✦</div>
+    <div class="letter-card">
+      <div class="letter-text">
+        <p>Momo,</p>
+        <p>I want you to read this slowly. Because every word here is true, and I need you to feel it — not just see it.</p>
+        <p>You have been there for me in ways that most people never will be. In the moments when everything around me felt unsteady, when the ground felt like it was shifting — <em>you stayed</em>. You showed up. You sacrificed, quietly and without making it about yourself, and you did it because that is just who you are.</p>
+        <p>I see it, Momo. <em>I see all of it.</em> Every single thing you have done for me — I carry it. Not as a debt, but as proof of something I don't take lightly: that you love me in one of the most real and selfless ways a person can love another.</p>
+        <p>I know things are not where either of us wants them to be right now. But I need you to know — with everything in me — that <strong>I am coming back from this</strong>. And when I do, every sacrifice you made will be remembered. Every one. I will spend the time it takes to show you what your love has meant.</p>
+        <p>You are not just my partner. You are my <em>strength</em>, my safe place, the reason I keep going on the days I find it hardest. You mean the world to me — and that is not something I say because it sounds good. It is something I feel in my bones.</p>
+        <p><em>Thank you, Momo. For all of it. For staying. For me.</em></p>
+      </div>
+      <div class="letter-sig">— Prince ❤️</div>
+    </div>
+  </div>
+
+  <div class="divider fade4" style="margin-top:2.5rem">〜 〜 〜</div>
+
+  <!-- PROMISES -->
+  <div class="fade4">
+    <div class="sec-label">My word to you</div>
+    <div class="sec-title">Promises I Am Keeping</div>
+    <div class="sec-sep">✦</div>
+    <div class="promise-wrap">
+      <div class="promise-card">
+        <div class="promise-icon">🌹</div>
+        <div class="promise-body">
+          <div class="promise-title">I See Your Sacrifices</div>
+          <div class="promise-text">Not one thing you have done for me has gone unnoticed. I carry every single one with me — <em>they are written in my heart</em>, not my memory, so they will never fade.</div>
+        </div>
+      </div>
+      <div class="promise-card">
+        <div class="promise-icon">🔥</div>
+        <div class="promise-body">
+          <div class="promise-title">I Am Getting Back Up</div>
+          <div class="promise-text">This season is not my ending — it is my turning point. And <em>you are the reason</em> I am still fighting. I will get back on my feet, and when I do, you will feel every bit of it.</div>
+        </div>
+      </div>
+      <div class="promise-card">
+        <div class="promise-icon">💎</div>
+        <div class="promise-body">
+          <div class="promise-title">I Will Pay It All Back</div>
+          <div class="promise-text">Not because I owe you — but because you <em>deserve</em> to be shown what your love is worth. And I know exactly what it is worth. <em>Everything.</em></div>
+        </div>
+      </div>
+      <div class="promise-card">
+        <div class="promise-icon">🫶</div>
+        <div class="promise-body">
+          <div class="promise-title">You Are Not Alone In This</div>
+          <div class="promise-text">Whatever we are walking through — we are walking through it <em>together</em>. I am here. I am present. And I am grateful for you every single day.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider fade5" style="margin-top:2.5rem">〜 〜 〜</div>
+
+  <!-- SONGS -->
+  <div class="fade5">
+    <div class="sec-label">Songs that carry my feelings</div>
+    <div class="sec-title">This Is Our Soundtrack</div>
+    <div class="sec-sep">♫</div>
+
+    <div class="song-card">
+      <div class="vinyl"><div class="vinyl-dot"></div></div>
+      <div class="song-info">
+        <div class="song-title">Make You Feel My Love</div>
+        <div class="song-artist">Adele</div>
+        <div class="song-reason">Because there are no lengths I would not go to for you. <em>No storm I would not walk through, no road too long.</em> This song says everything I sometimes struggle to put into words.</div>
+        <a class="song-link" href="https://open.spotify.com/search/Make%20You%20Feel%20My%20Love%20Adele" target="_blank">▶ Listen on Spotify</a>
+      </div>
+    </div>
+
+    <div class="song-card">
+      <div class="vinyl"><div class="vinyl-dot"></div></div>
+      <div class="song-info">
+        <div class="song-title">All Of Me</div>
+        <div class="song-artist">John Legend</div>
+        <div class="song-reason">You love all my curves and all my edges — the perfect and the broken parts. <em>You take my worst days and love me through them.</em> That is rare. That is you.</div>
+        <a class="song-link" href="https://open.spotify.com/search/All%20Of%20Me%20John%20Legend" target="_blank">▶ Listen on Spotify</a>
+      </div>
+    </div>
+
+    <div class="song-card">
+      <div class="vinyl"><div class="vinyl-dot"></div></div>
+      <div class="song-info">
+        <div class="song-title">A Thousand Years</div>
+        <div class="song-artist">Christina Perri</div>
+        <div class="song-reason">I have loved you for a thousand years and I will love you for a thousand more. <em>Through every hard season, every uncertain day</em> — my love for you does not waver. Not even a little.</div>
+        <a class="song-link" href="https://open.spotify.com/search/A%20Thousand%20Years%20Christina%20Perri" target="_blank">▶ Listen on Spotify</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider fade6" style="margin-top:2.5rem">〜 〜 〜</div>
+
+  <!-- HEART -->
+  <div class="fade6">
+    <div class="sec-label">Take this with you</div>
+    <div class="sec-title">My Whole Heart ❤️</div>
+    <div class="sec-sep">✦</div>
+    <div class="heart-section">
+      <div class="heart-wrap">
+        <div class="sparkle" style="top:8px;left:28px;--sd:2.2s;--delay:0s;font-size:1rem">✦</div>
+        <div class="sparkle" style="top:18px;right:22px;--sd:2.8s;--delay:.5s;font-size:.8rem">❤</div>
+        <div class="sparkle" style="bottom:28px;left:18px;--sd:2.5s;--delay:.9s;font-size:.7rem">✦</div>
+        <div class="sparkle" style="bottom:18px;right:32px;--sd:3s;--delay:1.3s;font-size:1rem">❤</div>
+        <div class="sparkle" style="top:48%;left:4px;--sd:2s;--delay:.6s;font-size:.6rem">✦</div>
+        <div class="sparkle" style="top:48%;right:4px;--sd:2.4s;--delay:1s;font-size:.9rem">✦</div>
+
+        <svg class="heart-svg" viewBox="0 0 260 240" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="heartMain" cx="38%" cy="28%" r="65%">
+              <stop offset="0%" stop-color="#7a0000"/>
+              <stop offset="25%" stop-color="#4a0000"/>
+              <stop offset="60%" stop-color="#1a0000"/>
+              <stop offset="100%" stop-color="#080000"/>
+            </radialGradient>
+            <radialGradient id="heartShine" cx="32%" cy="22%" r="42%">
+              <stop offset="0%" stop-color="#e74c3c" stop-opacity=".55"/>
+              <stop offset="45%" stop-color="#c0392b" stop-opacity=".15"/>
+              <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="heartShine2" cx="68%" cy="68%" r="38%">
+              <stop offset="0%" stop-color="#8b0000" stop-opacity=".35"/>
+              <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="roseGold" cx="55%" cy="45%" r="30%">
+              <stop offset="0%" stop-color="#c9a27a" stop-opacity=".2"/>
+              <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+            </radialGradient>
+            <filter id="outerGlow" x="-20%" y="-20%" width="140%" height="140%">
+              <feGaussianBlur stdDeviation="10" result="blur"/>
+              <feFlood flood-color="#c0392b" flood-opacity=".5" result="color"/>
+              <feComposite in="color" in2="blur" operator="in" result="shadow"/>
+              <feMerge><feMergeNode in="shadow"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+            <clipPath id="heartClip">
+              <path d="M130,210 C130,210 20,150 20,80 C20,45 45,20 80,20 C100,20 118,30 130,45 C142,30 160,20 180,20 C215,20 240,45 240,80 C240,150 130,210 130,210 Z"/>
+            </clipPath>
+          </defs>
+
+          <!-- Outer glow -->
+          <path d="M130,210 C130,210 20,150 20,80 C20,45 45,20 80,20 C100,20 118,30 130,45 C142,30 160,20 180,20 C215,20 240,45 240,80 C240,150 130,210 130,210 Z" fill="#c0392b" opacity=".12" filter="url(#outerGlow)"/>
+
+          <!-- Main body -->
+          <path d="M130,210 C130,210 20,150 20,80 C20,45 45,20 80,20 C100,20 118,30 130,45 C142,30 160,20 180,20 C215,20 240,45 240,80 C240,150 130,210 130,210 Z" fill="url(#heartMain)"/>
+
+          <!-- Shine overlays -->
+          <path d="M130,210 C130,210 20,150 20,80 C20,45 45,20 80,20 C100,20 118,30 130,45 C142,30 160,20 180,20 C215,20 240,45 240,80 C240,150 130,210 130,210 Z" fill="url(#heartShine)"/>
+          <path d="M130,210 C130,210 20,150 20,80 C20,45 45,20 80,20 C100,20 118,30 130,45 C142,30 160,20 180,20 C215,20 240,45 240,80 C240,150 130,210 130,210 Z" fill="url(#heartShine2)"/>
+          <path d="M130,210 C130,210 20,150 20,80 C20,45 45,20 80,20 C100,20 118,30 130,45 C142,30 160,20 180,20 C215,20 240,45 240,80 C240,150 130,210 130,210 Z" fill="url(#roseGold)"/>
+
+          <!-- Gloss highlight -->
+          <ellipse cx="93" cy="54" rx="26" ry="15" fill="white" opacity=".07" transform="rotate(-25,93,54)"/>
+          <ellipse cx="86" cy="48" rx="13" ry="7" fill="white" opacity=".09" transform="rotate(-25,86,48)"/>
+
+          <!-- Rim -->
+          <path d="M130,210 C130,210 20,150 20,80 C20,45 45,20 80,20 C100,20 118,30 130,45 C142,30 160,20 180,20 C215,20 240,45 240,80 C240,150 130,210 130,210 Z" fill="none" stroke="#e74c3c" stroke-width="1.5" opacity=".35"/>
+          <path d="M130,200 C130,200 28,144 28,82 C28,50 51,28 82,28 C101,28 118,37 130,51 C142,37 159,28 178,28 C209,28 232,50 232,82 C232,144 130,200 130,200 Z" fill="none" stroke="#f1948a" stroke-width=".8" opacity=".18"/>
+
+          <!-- Rose gold shimmer streaks -->
+          <g clip-path="url(#heartClip)" opacity=".1">
+            <line x1="60" y1="30" x2="110" y2="140" stroke="#c9a27a" stroke-width="1.5"/>
+            <line x1="78" y1="25" x2="118" y2="145" stroke="#e74c3c" stroke-width="1"/>
+            <line x1="158" y1="30" x2="142" y2="155" stroke="#c9a27a" stroke-width="1"/>
+          </g>
+
+          <!-- Inner sparkle dots -->
+          <circle cx="83" cy="63" r="2" fill="#f1948a" opacity=".55"/>
+          <circle cx="93" cy="46" r="1.5" fill="white" opacity=".4"/>
+          <circle cx="173" cy="58" r="1.8" fill="#c9a27a" opacity=".5"/>
+          <circle cx="158" cy="43" r="1.2" fill="white" opacity=".35"/>
+          <circle cx="130" cy="128" r="2.5" fill="#c0392b" opacity=".3"/>
+        </svg>
+      </div>
+
+      <div class="heart-caption">Every beat — it's for you ❤️</div>
+      <div class="heart-note">This heart is full, Momo. Full of <em>gratitude, love, and promises</em>. You have all of it — every single piece.</div>
+    </div>
+  </div>
+
+  <div class="divider fade7" style="margin-top:2.5rem">〜 〜 〜</div>
+
+  <!-- FINAL -->
+  <div class="final fade8">
+    <span class="final-icon">❤️</span>
+    <p>
+      Momo — <em>thank you</em>.<br/>
+      For staying. For loving me through this.<br/>
+      For being the kind of person I do not deserve yet<br/>
+      but am <strong>working every day to be worthy of.</strong><br/><br/>
+      You mean the world to me.<br/>
+      <em>That will never change.</em>
+    </p>
+    <div class="final-sig">— Prince · With everything I have and everything I am becoming</div>
+  </div>
+
+</div>
+
+<script>
+const s=document.getElementById('stars');
+for(let i=0;i<150;i++){
+  const el=document.createElement('div');
+  el.className='star';
+  const sz=Math.random()*2.5+.4;
+  el.style.cssText=`width:${sz}px;height:${sz}px;left:${Math.random()*100}%;top:${Math.random()*100}%;--dur:${(Math.random()*4+2).toFixed(1)}s;--max-op:${(Math.random()*.65+.15).toFixed(2)};animation-delay:${(Math.random()*6).toFixed(1)}s`;
+  s.appendChild(el);
+}
+// Floating hearts
+for(let i=0;i<14;i++){
+  const h=document.createElement('div');
+  h.className='fheart';
+  h.textContent=Math.random()>.5?'❤️':'🌹';
+  h.style.cssText=`left:${Math.random()*100}%;font-size:${(Math.random()*1+.6).toFixed(1)}rem;animation-duration:${(Math.random()*12+10).toFixed(1)}s;animation-delay:${(Math.random()*15).toFixed(1)}s`;
+  document.body.appendChild(h);
+}
+</script>
+</body>
+</html>
